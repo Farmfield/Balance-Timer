@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.zeus/
+
+# Generated preview upload artefacts
+install-*qr*.png
+install-qr.png
+preview-url*.txt
+preview-payload.json
+preview-log.txt
+
+# Test output
+functional-test-results.json
+
+# Build and preview logs
+*.log
+
+.DS_Store
+Thumbs.db
