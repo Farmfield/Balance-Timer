@@ -10,7 +10,7 @@
     },
     "icon": "icon.png",
     "vender": "Farmfield",
-    "description": "Simple repeatable countdown linked to Balance 2.1 Timer"
+    "description": "Simple repeatable countdown linked to Timers Arrow"
   },
   "runtime": {
     "apiVersion": {

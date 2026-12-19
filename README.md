@@ -6,7 +6,7 @@ Three native looping rollers select hours, minutes and seconds. No unit labels. 
 
 Countdown state is deadline-based. An OS persistent alarm opens page/ring after the app closes; no background JavaScript service runs. The finished page vibrates using the native timer pattern and requests the system alarm sound when supported and enabled. Alerting is bounded to 60 seconds and stops on leaving the page. Reopening an already finished timer shows its Restart button silently.
 
-The companion face is Balance 2.1 Timer, ID **1138265**. Its world-time panel opens this app. A running timer replaces that panel's text with a curved TMR countdown. Idle/stopped/expired timers restore world time. The built-in system Timer app is independent and is not read by this pair.
+The companion face is Timers Arrow, ID **1138265**. Its world-time panel opens this app. A running timer replaces that panel's text with a curved TMR countdown. Idle/stopped/expired timers restore world time. The built-in system Timer app is independent and is not read by this pair.
 
 State is saved in timer-state.json and shared atomically as one JSON value through ShareTypedStorage('balance21-timer'), key 'timer'. Tokens reject obsolete alarm callbacks after Stop or Restart. Scheduling/storage failures are shown instead of pretending a new timer started.
 

@@ -3,7 +3,7 @@
   "version": "1.0.2",
   "private": true,
   "type": "module",
-  "description": "Countdown timer for Amazfit Balance 2, paired with the Balance 2.1 Timer watch face",
+  "description": "Countdown timer for Amazfit Balance 2, paired with the Timers Arrow watch face",
   "scripts": {
     "build": "node -r ./scripts/compact-tga.cjs ./scripts/zeus.cjs build -t \"Amazfit Balance 2\"",
     "preview": "node -r ./scripts/compact-tga.cjs ./scripts/zeus.cjs preview -t \"Amazfit Balance 2\"",
