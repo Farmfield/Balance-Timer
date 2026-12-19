@@ -1,13 +1,13 @@
 {
-  "name": "amazfit-balance-timer",
-  "version": "1.0.2",
+  "name": "amazfit-face-timer",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
-  "description": "Countdown timer for Amazfit Balance 2, paired with the Timers Arrow watch face",
+  "description": "Countdown timer for Amazfit Balance 2, paired with the Time's Arrow, Balance 2 Custom, Balance 3 Custom and Infocal Z watch faces",
   "scripts": {
     "build": "node -r ./scripts/compact-tga.cjs ./scripts/zeus.cjs build -t \"Amazfit Balance 2\"",
     "preview": "node -r ./scripts/compact-tga.cjs ./scripts/zeus.cjs preview -t \"Amazfit Balance 2\"",
-    "test": "node scripts/test-balance-timer-app.cjs"
+    "test": "node scripts/test-face-timer-app.cjs"
   },
   "devDependencies": {
     "@zeppos/zeus-cli": "^1.10.2",

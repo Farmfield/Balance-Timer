@@ -32,7 +32,7 @@ Page({
         }, 1000)
       } else {
         const values = [Math.floor(selected / 3600), Math.floor(selected / 60) % 60, selected % 60]
-        controls.push(text(60, 42, 27, 'Balance Timer', 0xffffff))
+        controls.push(text(60, 42, 27, 'Face Timer', 0xffffff))
         // Native looping lists keep all three rollers and the controls on one
         // page. The full-screen WIDGET_PICKER covers custom Start/Stop buttons.
         ;[24, 60, 60].forEach((count, column) => {

@@ -2,15 +2,15 @@
   "configVersion": "v3",
   "app": {
     "appId": 1139772,
-    "appName": "Balance Timer",
+    "appName": "Face Timer",
     "appType": "app",
     "version": {
-      "name": "1.0.2",
-      "code": 3
+      "name": "1.1.0",
+      "code": 4
     },
     "icon": "icon.png",
     "vender": "Farmfield",
-    "description": "Simple repeatable countdown linked to Timers Arrow"
+    "description": "Simple repeatable countdown linked to Time's Arrow and the other compatible watch faces"
   },
   "runtime": {
     "apiVersion": {
@@ -64,7 +64,7 @@
   },
   "i18n": {
     "en-US": {
-      "appName": "Balance Timer"
+      "appName": "Face Timer"
     }
   },
   "defaultLanguage": "en-US"
