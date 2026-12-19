@@ -5,8 +5,8 @@
   "type": "module",
   "description": "Countdown timer for Amazfit Balance 2, paired with the Balance 2.1 Timer watch face",
   "scripts": {
-    "build": "node -r ./scripts/compact-tga.cjs ./node_modules/@zeppos/zeus-cli/bin/main.js build -t \"Amazfit Balance 2\"",
-    "preview": "node -r ./scripts/compact-tga.cjs -r ./scripts/preview-qr.cjs ./node_modules/@zeppos/zeus-cli/bin/main.js preview -t \"Amazfit Balance 2\"",
+    "build": "node -r ./scripts/compact-tga.cjs ./scripts/zeus.cjs build -t \"Amazfit Balance 2\"",
+    "preview": "node -r ./scripts/compact-tga.cjs ./scripts/zeus.cjs preview -t \"Amazfit Balance 2\"",
     "test": "node scripts/test-balance-timer-app.cjs"
   },
   "devDependencies": {
