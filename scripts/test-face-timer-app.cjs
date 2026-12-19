@@ -6,7 +6,7 @@ async function bundle(entry){const b=await rollup({input:path.join(project,entry
 async function main(){
  const code={};for(const entry of ['app','page/index','page/ring'])code[entry]=await bundle(entry);
  const config=JSON.parse(fs.readFileSync(path.join(project,'app.json')));assert.equal(config.app.appId,1139772);assert.ok(config.permissions.includes('device:os.alarm'));
- let now=Date.UTC(2026,11,5,12),id=0,owner=0,definition,app,failAlarm=false,failWrite=false,soundAvailable=true;
+ let now=Date.UTC(2026,11,5,12),id=0,owner=0,definition,app,failAlarm=false,failWrite=false,failPublish=false,soundAvailable=true;
  const files=new Map(),shared=new Map(),alarms=new Map(),intervals=new Map(),timeouts=new Map(),widgets=new Set(),routes=[],toasts=[],audio=[],vibration=[];
  let page=null;
  const keys=new Proxy({},{get:(_,key)=>key});
@@ -14,7 +14,7 @@ async function main(){
  const modules={
   '@zos/ui':ui,
   '@zos/fs':{readFileSync:({path})=>{if(!files.has(path))throw Error('missing');return files.get(path)},writeFileSync:({path,data})=>{if(failWrite)throw Error('disk failed');files.set(path,data)}},
-  '@zos/storage':{ShareTypedStorage:class{constructor(namespace){assert.equal(namespace,'balance21-timer');this.namespace=namespace}putString(key,value){assert.equal(key,'timer');shared.set(key,value)}}},
+  '@zos/storage':{ShareTypedStorage:class{constructor(namespace){assert.equal(namespace,'balance21-timer');this.namespace=namespace}putString(key,value){assert.equal(key,'timer');if(failPublish)throw Error('mirror unavailable');shared.set(key,value)}}},
   '@zos/alarm':{REPEAT_ONCE:0,set:option=>{if(failAlarm)return 0;assert.equal(option.url,'page/ring');assert.equal(option.store,true);assert.equal(option.repeat_type,0);const n=++id;alarms.set(n,option);return n},cancel:({id})=>alarms.delete(id)?0:-1},
   '@zos/router':{replace:route=>routes.push(route)},'@zos/interaction':{showToast:option=>toasts.push(option.content)},
   '@zos/display':{setPageBrightTime:({brightTime})=>{assert.equal(brightTime,60000);return 0}},
@@ -52,9 +52,18 @@ async function main(){
  now=current.endMs+1000;open('page/ring');text('Timer finished');button('Done');assert.equal(state().state,'idle');assert.equal(alarms.size,0);assert.equal(state().durationSeconds,8);sharedMatches();
  open();failAlarm=true;button('Start');assert.equal(state().state,'idle');assert.equal(alarms.size,0);assert.match(toasts.at(-1),/schedule/);failAlarm=false;
  failWrite=true;button('Start');assert.equal(state().state,'idle');assert.equal(alarms.size,0);assert.match(toasts.at(-1),/disk failed/);failWrite=false;
+ button('Start');const previous=state();
+ failWrite=true;button('Restart');failWrite=false;
+ assert.deepEqual(state(),previous);assert.deepEqual([...alarms.keys()],[previous.alarmId]);
+ failPublish=true;button('Restart');const replacement=state();
+ assert.notEqual(replacement.token,previous.token);assert.deepEqual([...alarms.keys()],[replacement.alarmId]);
+ open();text('00:08');now=replacement.endMs;open('page/ring',alarms.get(replacement.alarmId).param);
+ text('Timer finished');assert.equal(state().state,'fired');assert.equal(alarms.size,0);
+ button('Restart');open();button('Stop');assert.equal(state().state,'idle');assert.equal(alarms.size,0);
+ failPublish=false;open();sharedMatches();
  close();assert.equal(intervals.size,0);assert.equal(timeouts.size,0);
  const comparison={};for(const f of ['app.js','lib/model.js','lib/timer.js']){assert.ok(fs.readFileSync(path.join(project,f)).equals(fs.readFileSync(path.join(baseline,path.basename(f)))),f+' must retain proven core');comparison[f]='byte-identical'}
- const report={project:'.',version:config.app.version.name,appId:config.app.appId,coreComparison:comparison,passed:['Real redesigned page/controller execution','Three roller selections and assets','Start/countdown/Stop','Restart resets full duration','Re-run last duration','App close preserves alarm and deadline','OS alarm page with unsupported sound fallback','Restart and Done from finished screen','Stale alarm rejection','Scheduling/storage failure handling','Watch-face JSON protocol','Interval/timeout/widget cleanup'],scope:'Node runtime with mocked Zepp native APIs; not a new physical watch or firmware-simulator test'};
+ const report={project:'.',version:config.app.version.name,appId:config.app.appId,coreComparison:comparison,passed:['Real redesigned page/controller execution','Three roller selections and assets','Start/countdown/Stop','Restart resets full duration','Re-run last duration','App close preserves alarm and deadline','OS alarm page with unsupported sound fallback','Restart and Done from finished screen','Stale alarm rejection','Scheduling/storage failure handling','Alarm survives shared storage failure','Watch-face JSON protocol','Interval/timeout/widget cleanup'],scope:'Node runtime with mocked Zepp native APIs; not a new physical watch or firmware-simulator test'};
  fs.writeFileSync(path.join(project,'functional-test-results.json'),JSON.stringify(report,null,2)+'\n');
  console.log('PASS '+report.project+' v'+report.version+': '+report.passed.join('; ')+'.');
 }

@@ -21,7 +21,16 @@ export function createController(io) {
     try {const state = JSON.parse(io.read()); if (validState(state)) return state} catch (_) {}
     return initial()
   }
-  function commit(state) {io.write(JSON.stringify(state)); io.publish(JSON.stringify(state)); return state}
+  // The file is authoritative. A failed watch-face sync must never roll back an alarm.
+  function publish(data) {
+    try {io.publish(data)} catch (_) {console.log('Face Timer sync unavailable')}
+  }
+  function commit(state) {
+    const data = JSON.stringify(state)
+    io.write(data)
+    publish(data)
+    return state
+  }
   function cancel(id) {if (id) try {io.cancel(id)} catch (_) {}}
   function start(seconds) {
     if (!Number.isInteger(seconds) || seconds < 1 || seconds > MAX_SECONDS) throw Error('Choose a duration first')
@@ -47,5 +56,5 @@ export function createController(io) {
     cancel(state.alarmId)
     return done
   }
-  return {read, start, stop, finish, restart: () => start(read().durationSeconds), publish: () => io.publish(JSON.stringify(read()))}
+  return {read, start, stop, finish, restart: () => start(read().durationSeconds), publish: () => publish(JSON.stringify(read()))}
 }

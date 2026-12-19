@@ -3,11 +3,14 @@ import {ShareTypedStorage} from '@zos/storage'
 import {set, cancel, REPEAT_ONCE} from '@zos/alarm'
 import {createController} from './model'
 
-const shared = new ShareTypedStorage('balance21-timer')
+let shared
 export const controller = createController({
   read: () => readFileSync({path: 'timer-state.json', options: {encoding: 'utf8'}}),
   write: data => writeFileSync({path: 'timer-state.json', data, options: {encoding: 'utf8'}}),
-  publish: data => shared.putString('timer', data),
+  publish: data => {
+    if (!shared) shared = new ShareTypedStorage('balance21-timer')
+    shared.putString('timer', data)
+  },
   now: () => Date.now(), nonce: () => Math.random().toString(36).slice(2, 8),
   schedule: (time, token) => {
     const id = set({url: 'page/ring', time, param: JSON.stringify({token}), store: true, repeat_type: REPEAT_ONCE})

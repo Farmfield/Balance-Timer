@@ -1,8 +1,10 @@
 # Face Timer
 
-App ID **1139772**, version **1.1.0**, for Amazfit Balance 2 (Zepp API 3.6+).
+App ID **1139772**, version **1.1.1**, for Amazfit Balance 2 (Zepp API 3.6+).
 
 Three native looping rollers select hours, minutes and seconds. No unit labels. Start starts the selected duration; Stop cancels it. Re-run last repeats the most recently started duration. Restart starts that full duration again immediately, both while running and on the finished screen. Last duration survives closing the app.
+
+The saved timer file is authoritative. If sharing it with a watch face fails, the alarm remains scheduled and reopening Face Timer retries the sync.
 
 Countdown state is deadline-based. An OS persistent alarm opens page/ring after the app closes; no background JavaScript service runs. The finished page vibrates using the native timer pattern and requests the system alarm sound when supported and enabled. Alerting is bounded to 60 seconds and stops on leaving the page. Reopening an already finished timer shows its Restart button silently.
 
